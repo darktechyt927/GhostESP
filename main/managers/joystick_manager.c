@@ -22,6 +22,10 @@ void joystick_init(joystick_t *joystick, int pin, uint32_t hold_lim,
   joystick->hold_init = 0;
   joystick->deep_sleep_triggered = false;
 
+  if (pin < 0 || pin >= GPIO_NUM_MAX) {
+    return;
+  }
+
 #ifdef CONFIG_USE_IO_EXPANDER
   if (io_expander_initialized && pin >= 0 && pin <= 7) {
     return;

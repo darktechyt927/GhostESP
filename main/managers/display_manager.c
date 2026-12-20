@@ -5482,6 +5482,26 @@ void hardware_input_task(void *pvParameters) {
           continue;
         }
 #endif
+        /* A configured dedicated Back button occupies joystick slot 0. */
+#if defined(CONFIG_BACK_BUTTON_PIN) && CONFIG_BACK_BUTTON_PIN >= 0
+        if (i == 0) {
+          joystick_repeat_next_ms[i] = 0;
+          if (pressed_now) {
+            last_touch_time = xTaskGetTickCount();
+            if (is_backlight_dimmed || is_backlight_off) {
+              set_backlight_brightness(100);
+              is_backlight_dimmed = false;
+              is_backlight_off = false;
+            } else {
+              InputEvent back_event = {0};
+              back_event.type = INPUT_TYPE_EXIT_BUTTON;
+              back_event.data.exit_pressed = true;
+              xQueueSend(input_queue, &back_event, pdMS_TO_TICKS(10));
+            }
+          }
+          continue;
+        }
+#endif
         InputEvent event = {0};
         event.type = INPUT_TYPE_JOYSTICK;
         event.data.joystick_index =
@@ -5514,6 +5534,9 @@ void hardware_input_task(void *pvParameters) {
         continue;
       }
 
+#if defined(CONFIG_BACK_BUTTON_PIN) && CONFIG_BACK_BUTTON_PIN >= 0
+      if (i == 0) continue;
+#endif
       if (i != 0 && i != 2 && i != 3 && i != 4) continue;
 
       if (!pressed_now) {

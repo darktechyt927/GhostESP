@@ -505,6 +505,15 @@ menu "Ghost ESP Options"
             help
                 Set the data pin for center button
 
+        config BACK_BUTTON_PIN
+            int "Back button data pin"
+            range -1 48
+            default -1
+            depends on USE_JOYSTICK && !USE_IO_EXPANDER
+            help
+                Optional dedicated Back button GPIO. Set to -1 to use the
+                existing joystick navigation mapping.
+
         config JOYSTICK_COM_PIN
             int "Joystick common pin (driven LOW as switch ground)"
             default -1

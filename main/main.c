@@ -1190,12 +1190,21 @@ void app_main(void) {
     joystick_init(&joysticks[3], CONFIG_R_BTN, HOLD_LIMIT, true);  // NEXT
     joystick_init(&joysticks[4], CONFIG_D_BTN, HOLD_LIMIT, true);  // EXIT
 #else
+#if defined(CONFIG_BACK_BUTTON_PIN) && CONFIG_BACK_BUTTON_PIN >= 0
+    // [0]=Back, [1]=Select, [2]=Up, [3]=unused, [4]=Down
+    joystick_init(&joysticks[0], CONFIG_BACK_BUTTON_PIN, HOLD_LIMIT, true);
+    joystick_init(&joysticks[1], CONFIG_C_BTN, HOLD_LIMIT, true);
+    joystick_init(&joysticks[2], CONFIG_U_BTN, HOLD_LIMIT, true);
+    joystick_init(&joysticks[3], -1, HOLD_LIMIT, true);
+    joystick_init(&joysticks[4], CONFIG_D_BTN, HOLD_LIMIT, true);
+#else
     // [0]=Left, [1]=Select, [2]=Up, [3]=Right, [4]=Down
     joystick_init(&joysticks[0], CONFIG_L_BTN, HOLD_LIMIT, true);  // Left
     joystick_init(&joysticks[1], CONFIG_C_BTN, HOLD_LIMIT, true);  // Select
     joystick_init(&joysticks[2], CONFIG_U_BTN, HOLD_LIMIT, true);  // Up
     joystick_init(&joysticks[3], CONFIG_R_BTN, HOLD_LIMIT, true);  // Right
     joystick_init(&joysticks[4], CONFIG_D_BTN, HOLD_LIMIT, true);  // Down
+#endif
 #endif
     printf("Joystick: GPIO buttons\n");
 #if defined(CONFIG_JOYSTICK_COM_PIN) && CONFIG_JOYSTICK_COM_PIN >= 0
